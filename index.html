@@ -23,6 +23,35 @@ s.onload = function() {
       .then(function() { vkBridge.send('VKWebAppCheckNativeAds', { ad_format: 'interstitial' }).catch(function(){}); })
       .catch(function(){});
   };
+
+  var lastRewardTime = 0;
+  var winNextClicks = 0;
+
+  document.addEventListener('pointerdown', function(e) {
+    var canvas = document.querySelector('canvas');
+    if (!canvas) return;
+    var rect = canvas.getBoundingClientRect();
+    var normX = (e.clientX - rect.left) / rect.width;
+    var normY = (e.clientY - rect.top) / rect.height;
+    var now = Date.now();
+
+    if (normX >= 0.08 && normX <= 0.49 && normY >= 0.55 && normY <= 0.64) {
+      if (now - lastRewardTime >= 60000) {
+        lastRewardTime = now;
+        window.showVKRewardAd();
+      }
+    } else if (normX >= 0.51 && normX <= 0.92 && normY >= 0.64 && normY <= 0.73) {
+      if (now - lastRewardTime >= 60000) {
+        lastRewardTime = now;
+        window.showVKRewardAd();
+      }
+    } else if (normX >= 0.22 && normX <= 0.78 && normY >= 0.52 && normY <= 0.64) {
+      winNextClicks++;
+      if (winNextClicks % 3 === 0) {
+        window.showVKInterstitialAd();
+      }
+    }
+  }, true);
 };
 document.head.appendChild(s);
 </script>
