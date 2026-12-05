@@ -25,6 +25,8 @@ s.onload = function() {
   };
 
   var lastRewardTime = 0;
+  var lastNextClick = 0;
+  var winNextClicks = 0;
 
   document.addEventListener('pointerdown', function(e) {
     var canvas = document.querySelector('canvas');
@@ -43,6 +45,14 @@ s.onload = function() {
       if (now - lastRewardTime >= 60000) {
         lastRewardTime = now;
         window.showVKRewardAd();
+      }
+    } else if (normX >= 0.34 && normX <= 0.66 && normY >= 0.47 && normY <= 0.54) {
+      if (now - lastNextClick >= 4000) {
+        lastNextClick = now;
+        winNextClicks++;
+        if (winNextClicks % 3 === 0) {
+          window.showVKInterstitialAd();
+        }
       }
     }
   }, true);
